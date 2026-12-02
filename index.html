@@ -13,58 +13,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <!-- Inline Icon Renderer -->
-  <script>
-    window.lucide = {
-      createIcons: function () {
-        var icons = {
-          'check-circle-2': '<path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/>',
-          'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-          'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>'
-        };
-        document.querySelectorAll('[data-lucide]').forEach(function (el) {
-          var name = el.getAttribute('data-lucide');
-          if (!icons[name]) return;
-          var cls = el.getAttribute('class') || 'w-4 h-4';
-          el.outerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="' + cls + '">' + icons[name] + '</svg>';
-        });
-      }
-    };
-  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            blushBg: '#F8F2F1',
-            blushLight: '#EFE4E2',
-            blushCard: '#EAE0DE',
-            roseLine: '#DEC8C4',
-            roseAccent: '#C99691',
-            roseDeep: '#B87D77',
+            blushBg: '#EFE4E2',
+            blushLight: '#F6EEEC',
+            blushCard: '#E8DAD8',
+            roseLine: '#D5C4C1',
             editorialBlack: '#221E1F',
             editorialCharcoal: '#3A3335',
-            dustyTaupe: '#6E6566',
-            dustyMuted: '#94898A'
+            dustyTaupe: '#6B5E60',
+            dustyMuted: '#8E8082'
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif'],
-            sans: ['"Noto Sans KR"', 'sans-serif']
+            serif: ['"Cormorant Garamond"', '"Noto Serif KR"', 'Georgia', 'serif'],
+            serifKr: ['"Noto Serif KR"', 'serif'],
+            sans: ['"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
-    };
+    }
   </script>
 
   <style>
-    /* 페일 블러시 핑크 에디토리얼 배경 및 타이포 설정 */
+    /* 더스티 블러시 핑크 에디토리얼 배경 및 타이포 설정 */
     html, body {
-      background-color: #F8F2F1;
+      background-color: #EFE4E2;
       color: #221E1F;
       font-family: 'Noto Sans KR', sans-serif;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     /* 미세한 매거진 페이퍼 질감 오버레이 */
@@ -74,17 +57,17 @@
       inset: 0;
       pointer-events: none;
       z-index: 60;
-      opacity: 0.16;
-      background-image: radial-gradient(#8A7D7E 0.45px, transparent 0.45px);
+      opacity: 0.22;
+      background-image: radial-gradient(#6B5E60 0.45px, transparent 0.45px);
       background-size: 20px 20px;
     }
 
     /* 화면 전환 페이드 애니메이션 */
     .view-section {
-      animation: galleryFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: editorialFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes galleryFadeIn {
+    @keyframes editorialFade {
       from {
         opacity: 0;
         transform: translateY(8px);
@@ -98,146 +81,121 @@
     /* 실사 아이폰 목업 프레임 */
     .iphone-frame {
       position: relative;
-      width: 286px;
-      height: 586px;
-      border-radius: 46px;
-      background: linear-gradient(145deg, #2D2729 0%, #171415 52%, #2B2527 100%);
-      padding: 11px;
+      width: 272px;
+      height: 556px;
+      border-radius: 44px;
+      background: linear-gradient(145deg, #2C2728 0%, #161314 100%);
+      padding: 10px;
       box-shadow:
-        0 28px 54px -14px rgba(34, 30, 31, 0.22),
-        0 0 0 1.5px #B87D77,
+        0 26px 52px -14px rgba(34, 30, 31, 0.24),
+        0 0 0 1.5px #BFAEB0,
         inset 0 0 2px 1px rgba(255, 255, 255, 0.22);
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
     }
 
-    @media (max-width: 360px) {
+    @media (min-width: 640px) {
       .iphone-frame {
-        width: 266px;
-        height: 546px;
-        border-radius: 42px;
-        padding: 10px;
+        width: 286px;
+        height: 584px;
       }
     }
 
     .iphone-frame:hover {
       transform: translateY(-6px);
       box-shadow:
-        0 34px 62px -14px rgba(184, 125, 119, 0.28),
-        0 0 0 1.5px #B87D77,
+        0 34px 62px -14px rgba(34, 30, 31, 0.32),
+        0 0 0 1.5px #221E1F,
         inset 0 0 2px 1px rgba(255, 255, 255, 0.3);
     }
 
     /* 아이폰 측면 버튼 디테일 */
-    .iphone-btn-left-1 {
+    .iphone-frame::before {
+      content: "";
       position: absolute;
       left: -3px;
-      top: 105px;
-      width: 3px;
+      top: 112px;
+      width: 2px;
       height: 26px;
-      background: #2B2527;
+      background: #A89698;
       border-radius: 2px 0 0 2px;
+      box-shadow: 0 40px 0 #A89698, 0 78px 0 #A89698;
     }
-    .iphone-btn-left-2 {
-      position: absolute;
-      left: -3px;
-      top: 148px;
-      width: 3px;
-      height: 46px;
-      background: #2B2527;
-      border-radius: 2px 0 0 2px;
-    }
-    .iphone-btn-left-3 {
-      position: absolute;
-      left: -3px;
-      top: 204px;
-      width: 3px;
-      height: 46px;
-      background: #2B2527;
-      border-radius: 2px 0 0 2px;
-    }
-    .iphone-btn-right {
+    .iphone-frame::after {
+      content: "";
       position: absolute;
       right: -3px;
-      top: 165px;
-      width: 3px;
-      height: 68px;
-      background: #2B2527;
+      top: 140px;
+      width: 2px;
+      height: 50px;
+      background: #A89698;
       border-radius: 0 2px 2px 0;
     }
 
-    /* 아이폰 내부 스크린 & 다이나믹 아일랜드 */
     .iphone-screen {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 36px;
-      overflow: hidden;
-      background: #FFFFFF;
+      border-radius: 35px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #FAF7F6;
+      scrollbar-width: none;
+    }
+    .iphone-screen::-webkit-scrollbar {
+      display: none;
     }
 
+    /* 다이나믹 아일랜드 */
     .dynamic-island {
-      position: absolute;
+      position: sticky;
       top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
+      margin: 0 auto;
       width: 82px;
-      height: 22px;
+      height: 23px;
       background: #0F0D0E;
-      border-radius: 9999px;
+      border-radius: 999px;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: flex-end;
       padding-right: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
-
     .dynamic-island::after {
       content: "";
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: radial-gradient(circle, #384969 25%, #111521 75%);
+      background: radial-gradient(circle at 30% 30%, #4A3E40, #120F10);
     }
 
-    /* 아이폰 내부 스크롤 영역 (스크롤바 숨김) */
-    .iphone-scroll {
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-    .iphone-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* FAQ 아코디언 전환 */
+    /* FAQ 아코디언 */
     .faq-answer {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s ease;
-    }
-    .faq-answer-inner {
-      overflow: hidden;
+      transition: grid-template-rows 0.3s ease;
     }
     .faq-item.active .faq-answer {
       grid-template-rows: 1fr;
+    }
+    .faq-answer-inner {
+      overflow: hidden;
     }
     .faq-item.active .faq-icon {
       transform: rotate(45deg);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-roseDeep selection:text-blushBg">
+<body class="min-h-screen flex flex-col justify-between selection:bg-editorialBlack selection:text-blushBg">
 
   <!-- ==================== 4-CORNER FIXED GALLERY NAVIGATION ==================== -->
   <!-- 좌상단: EVE EDITION (HOME) -->
   <button
     onclick="navigateTo('home')"
     data-corner="home"
-    class="corner-nav fixed top-4 left-4 sm:top-7 sm:left-8 z-50 text-left group focus:outline-none bg-blushBg/90 backdrop-blur-xs px-2 py-1 rounded"
+    class="corner-nav fixed top-4 left-4 sm:top-7 sm:left-8 z-50 text-left group focus:outline-none bg-blushBg/85 backdrop-blur-xs px-2 py-1"
   >
-    <span class="block font-serif text-sm sm:text-base font-medium tracking-[0.22em] text-editorialBlack group-hover:text-roseDeep transition-colors">
+    <span class="block font-serif text-sm sm:text-base font-medium tracking-[0.22em] text-editorialBlack group-hover:text-dustyTaupe transition-colors">
       EVE EDITION
     </span>
   </button>
@@ -246,9 +204,9 @@
   <button
     onclick="navigateTo('products')"
     data-corner="products"
-    class="corner-nav fixed top-4 right-4 sm:top-7 sm:right-8 z-50 text-right group focus:outline-none bg-blushBg/90 backdrop-blur-xs px-2 py-1 rounded"
+    class="corner-nav fixed top-4 right-4 sm:top-7 sm:right-8 z-50 text-right group focus:outline-none bg-blushBg/85 backdrop-blur-xs px-2 py-1"
   >
-    <span class="block text-[11px] sm:text-xs font-medium tracking-[0.22em] text-editorialBlack group-hover:text-roseDeep transition-colors">
+    <span class="block text-[11px] sm:text-xs font-medium tracking-[0.22em] text-editorialBlack group-hover:text-dustyTaupe transition-colors">
       PRODUCTS
     </span>
   </button>
@@ -257,9 +215,9 @@
   <button
     onclick="navigateTo('about')"
     data-corner="about"
-    class="corner-nav fixed bottom-4 left-4 sm:bottom-7 sm:left-8 z-50 text-left group focus:outline-none bg-blushBg/90 backdrop-blur-xs px-2 py-1 rounded"
+    class="corner-nav fixed bottom-4 left-4 sm:bottom-7 sm:left-8 z-50 text-left group focus:outline-none bg-blushBg/85 backdrop-blur-xs px-2 py-1"
   >
-    <span class="block text-[11px] sm:text-xs font-medium tracking-[0.22em] text-editorialBlack group-hover:text-roseDeep transition-colors">
+    <span class="block text-[11px] sm:text-xs font-medium tracking-[0.22em] text-editorialBlack group-hover:text-dustyTaupe transition-colors">
       ABOUT
     </span>
   </button>
@@ -268,38 +226,42 @@
   <button
     onclick="navigateTo('faq')"
     data-corner="faq"
-    class="corner-nav fixed bottom-4 right-4 sm:bottom-7 sm:right-8 z-50 text-right group focus:outline-none bg-blushBg/90 backdrop-blur-xs px-2 py-1 rounded"
+    class="corner-nav fixed bottom-4 right-4 sm:bottom-7 sm:right-8 z-50 text-right group focus:outline-none bg-blushBg/85 backdrop-blur-xs px-2 py-1"
   >
-    <span class="block text-[11px] sm:text-xs font-medium tracking-[0.22em] text-editorialBlack group-hover:text-roseDeep transition-colors">
+    <span class="block text-[11px] sm:text-xs font-medium tracking-[0.22em] text-editorialBlack group-hover:text-dustyTaupe transition-colors">
       FAQ / Q&amp;A
     </span>
   </button>
 
   <!-- ==================== MAIN VIEWPORT CONTAINER ==================== -->
-  <main class="flex-grow flex flex-col justify-center px-5 sm:px-14 md:px-20 pt-20 pb-24">
+  <main class="flex-grow flex flex-col justify-center pt-16 pb-10 sm:pt-20 sm:pb-12 px-5 sm:px-12">
 
-    <!-- ==================== 1. HOME SECTION (밝은 흑백 러닝 웨딩 뒷모습 화보 + 단일 링크) ==================== -->
-    <section id="view-home" class="view-section flex flex-col items-center justify-center min-h-[72vh] w-full max-w-4xl mx-auto">
-      <!-- 중앙 웨딩 화보 프레임 (잔디밭을 달려가는 부부 뒷모습) -->
-      <div class="relative w-[76vw] max-w-[330px] sm:max-w-[390px] aspect-[3/4] overflow-hidden bg-blushLight border border-roseLine shadow-[0_24px_60px_rgba(184,125,119,0.16)] rounded-sm">
+    <!-- ==================== 1. MAIN HERO VIEW (소개글 없이 순수 흑백 웨딩 화보 + 링크) ==================== -->
+    <section id="view-home" class="view-section my-auto max-w-4xl mx-auto w-full flex flex-col items-center justify-center py-4 sm:py-6">
+      <!-- 중앙 수직 에디토리얼 프레임 (잔디밭을 달려가는 부부의 뒷모습 밝은 흑백 화보) -->
+      <div
+        onclick="navigateTo('products')"
+        title="모바일 청첩장 디자인 보러가기"
+        class="relative w-[250px] h-[360px] sm:w-[320px] sm:h-[460px] bg-blushLight overflow-hidden cursor-pointer group border border-roseLine shadow-[0_24px_54px_rgba(34,30,31,0.12)]"
+      >
         <img
           src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
           alt="잔디밭을 달려가는 부부의 뒷모습 흑백 웨딩 화보"
-          onerror="this.src='https://placehold.co/640x860/EFE4E2/221E1F?text=EVE+EDITION'"
-          class="w-full h-full object-cover object-[50%_68%] scale-110 grayscale brightness-110 contrast-105 transition-transform duration-1000 hover:scale-115"
+          onerror="this.src='https://placehold.co/640x920/E8DAD8/221E1F?text=EVE+EDITION'"
+          class="w-full h-full object-cover object-[50%_68%] grayscale brightness-110 contrast-115 scale-[1.08] group-hover:scale-[1.13] transition-transform duration-700 ease-out"
         />
-        <!-- 은은한 페일 블러시 필름 틴트 -->
-        <div class="absolute inset-0 bg-[#F8F2F1]/10 mix-blend-multiply pointer-events-none"></div>
+        <!-- 은은한 블러시 필름 틴트 -->
+        <div class="absolute inset-0 bg-[#EFE4E2]/12 mix-blend-multiply pointer-events-none"></div>
       </div>
 
-      <!-- 하단 단일 내비게이션 링크 (더스티 로즈 핑크 포인트 밑줄 & 호버) -->
+      <!-- 하단 단일 내비게이션 링크 -->
       <div class="mt-9 sm:mt-11 text-center">
         <button
           onclick="navigateTo('products')"
-          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal tracking-[0.14em] text-editorialBlack underline underline-offset-[6px] decoration-roseAccent decoration-[1.5px] hover:text-roseDeep hover:decoration-roseDeep transition-colors"
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-normal tracking-[0.14em] text-editorialBlack underline underline-offset-[6px] decoration-editorialBlack/60 hover:text-dustyTaupe hover:decoration-dustyTaupe transition-colors"
         >
           <span>모바일 청첩장 디자인 보러가기</span>
-          <span class="text-sm leading-none text-roseDeep">↗</span>
+          <span class="text-sm leading-none">↗</span>
         </button>
       </div>
     </section>
@@ -308,91 +270,92 @@
     <section id="view-products" class="view-section hidden max-w-6xl mx-auto w-full py-4 sm:py-8">
       <!-- 상단 미니멀 섹션 헤더 -->
       <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16 space-y-2.5">
-        <p class="font-serif italic text-sm sm:text-base tracking-[0.22em] text-roseDeep uppercase">
+        <p class="font-serif italic text-sm sm:text-base tracking-[0.22em] text-dustyTaupe uppercase">
           Mobile Wedding Invitations
         </p>
         <h1 class="font-serif text-2xl sm:text-4xl font-normal tracking-[0.04em] text-editorialBlack">
-          청첩장 컬렉션 아카이브
+          CURATED TEMPLATES
         </h1>
-        <p class="text-xs sm:text-sm text-dustyTaupe font-light">
-          아이폰 화면을 위아래로 스크롤하여 실제 모바일 청첩장 구성을 확인해 보세요.
+        <p class="text-[11px] sm:text-xs text-dustyTaupe font-light tracking-wide">
+          아이폰 화면 안을 위아래로 스크롤하여 각 청첩장의 구성을 미리 확인하실 수 있습니다.
         </p>
       </div>
 
-      <!-- 실사 아이폰 3대 쇼케이스 그리드 -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-14 lg:gap-10 justify-items-center">
+      <!-- 3종 실사 아이폰 프레임 그리드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8 items-start">
 
         <!-- TEMPLATE 01: THE RUNAWAY -->
-        <div class="flex flex-col items-center space-y-6">
-          <div class="iphone-frame">
-            <div class="iphone-btn-left-1"></div>
-            <div class="iphone-btn-left-2"></div>
-            <div class="iphone-btn-left-3"></div>
-            <div class="iphone-btn-right"></div>
-
-            <div class="iphone-screen">
+        <div class="flex flex-col items-center bg-blushLight/75 border border-roseLine rounded-2xl p-6 sm:p-8">
+          <div class="iphone-frame mb-7">
+            <div class="iphone-screen bg-[#1E1C1B] text-[#FAF7F6]">
               <div class="dynamic-island"></div>
 
-              <div class="iphone-scroll bg-[#171B15] text-white">
-                <div class="relative h-[475px] w-full overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
-                    alt="THE RUNAWAY 모바일 청첩장 커버"
-                    onerror="this.src='https://placehold.co/500x820/242A21/FFFFFF?text=THE+RUNAWAY'"
-                    class="w-full h-full object-cover object-center grayscale brightness-105 contrast-110"
-                  />
-                  <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/75"></div>
+              <!-- 커버 화면 -->
+              <div class="relative h-[475px] sm:h-[500px] -mt-6 flex flex-col justify-between p-5 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
+                  alt="THE RUNAWAY 모바일 청첩장 커버"
+                  onerror="this.style.display='none'"
+                  class="absolute inset-0 w-full h-full object-cover object-[50%_65%] grayscale brightness-105 contrast-125"
+                />
+                <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/70"></div>
 
-                  <div class="absolute top-12 inset-x-0 text-center px-4">
-                    <p class="font-serif text-[21px] tracking-[0.14em] leading-tight text-white uppercase">
-                      JIHOON &amp; SEOAH
-                    </p>
-                    <p class="text-[8px] tracking-[0.28em] text-white/85 mt-1.5 uppercase">
-                      WEDDING INVITATION
-                    </p>
-                  </div>
-
-                  <div class="absolute bottom-5 inset-x-4 text-center">
-                    <div class="flex items-center justify-between text-[9px] tracking-[0.06em] text-white/95 font-light border-t border-white/25 pt-2.5">
-                      <span>2026. 10. 24</span>
-                      <span>SAT 1:00 PM</span>
-                      <span>THE VILLA SEOUL</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="bg-[#FAF8F5] text-editorialBlack px-6 py-8 text-center space-y-5">
-                  <p class="font-serif italic text-xs tracking-[0.2em] text-roseDeep">INVITATION</p>
-                  <p class="text-[11px] leading-[1.9] text-editorialBlack/80 font-light">
-                    초원 위를 함께 달려가는 마음으로<br/>
-                    평생을 나란히 걷고자 합니다.<br/>
-                    귀한 걸음으로 축복해 주시면<br/>
-                    더없는 기쁨으로 간직하겠습니다.
+                <div class="relative z-10 pt-8 text-center">
+                  <h3 class="font-serif text-[24px] tracking-[0.06em] leading-none text-[#FAF7F6]">
+                    JENNIFER &amp; DANIEL
+                  </h3>
+                  <p class="text-[9px] tracking-[0.28em] text-[#EFE4E2] uppercase mt-2">
+                    WEDDING INVITATION
                   </p>
-                  <div class="pt-3 border-t border-roseLine text-[10px] tracking-widest text-dustyTaupe space-y-1">
-                    <p>김성호 · 이정민 의 장남 <strong class="font-medium text-editorialBlack">지훈</strong></p>
-                    <p>박현우 · 최수진 의 장녀 <strong class="font-medium text-editorialBlack">서아</strong></p>
+                </div>
+
+                <div class="relative z-10 pb-2 text-center space-y-1.5">
+                  <p class="text-[10px] tracking-[0.14em] text-[#FAF7F6]/95 font-light">
+                    2026. 10. 24 SAT 2:00 PM
+                  </p>
+                  <div class="flex items-center justify-between text-[9px] tracking-[0.14em] text-[#EFE4E2] border-t border-white/25 pt-2 px-1">
+                    <span>SEOUL</span>
+                    <span>THE GARDEN HALL</span>
+                    <span>AUTUMN</span>
                   </div>
                 </div>
+              </div>
+
+              <!-- 스크롤 내지 화면 -->
+              <div class="bg-[#FAF7F6] text-[#221E1F] px-5 py-8 text-center space-y-5">
+                <p class="font-serif italic text-xs tracking-[0.22em] text-[#6B5E60]">INVITATION</p>
+                <p class="font-serifKr text-xs leading-loose text-[#221E1F]">
+                  같은 방향을 바라보며 달리는<br />
+                  두 사람의 가장 눈부신 계절에<br />
+                  소중한 분들을 초대합니다.
+                </p>
+                <div class="border-t border-b border-[#D5C4C1] py-3.5 text-[11px] space-y-1 text-[#6B5E60]">
+                  <p class="text-[#221E1F] font-medium">2026년 10월 24일 토요일 오후 2시</p>
+                  <p>서울 성동구 아뜰리에 가든 홀</p>
+                </div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#EFE4E2] text-[#221E1F] text-[10px] tracking-wider">
+                  오시는 길 · 갤러리 · 마음 전하실 곳
+                </span>
               </div>
             </div>
           </div>
 
+          <!-- 하단 캡션 & 액션 버튼 -->
           <div class="text-center w-full space-y-3">
             <div>
-              <span class="font-serif text-xs tracking-[0.22em] text-roseDeep uppercase">01 / THE RUNAWAY</span>
+              <span class="font-serif text-xs tracking-[0.22em] text-dustyTaupe uppercase">01 / THE RUNAWAY</span>
               <h2 class="font-serif text-xl text-editorialBlack mt-0.5">더 런어웨이</h2>
             </div>
             <div class="pt-1 flex items-center justify-center gap-2.5">
               <button
                 onclick="openProductModal('inv-01')"
-                class="px-4 py-2 rounded-full border border-roseLine bg-blushBg text-editorialBlack text-[11px] tracking-wider hover:border-roseDeep hover:text-roseDeep transition-colors"
+                class="px-4 py-2 rounded-full border border-roseLine bg-blushBg text-editorialBlack text-[11px] tracking-wider hover:border-editorialBlack transition-colors"
               >
                 크게 보기
               </button>
               <button
                 onclick="inquireDesign('01 / THE RUNAWAY')"
-                class="px-4 py-2 rounded-full bg-roseDeep text-blushBg text-[11px] tracking-wider hover:bg-editorialBlack transition-colors"
+                class="px-4 py-2 rounded-full bg-editorialBlack text-blushBg text-[11px] tracking-wider hover:bg-editorialCharcoal transition-colors"
               >
                 이 디자인 문의하기 ↗
               </button>
@@ -401,79 +364,90 @@
         </div>
 
         <!-- TEMPLATE 02: COASTAL PAPER -->
-        <div class="flex flex-col items-center space-y-6">
-          <div class="iphone-frame">
-            <div class="iphone-btn-left-1"></div>
-            <div class="iphone-btn-left-2"></div>
-            <div class="iphone-btn-left-3"></div>
-            <div class="iphone-btn-right"></div>
-
-            <div class="iphone-screen">
+        <div class="flex flex-col items-center bg-blushLight/75 border border-roseLine rounded-2xl p-6 sm:p-8">
+          <div class="iphone-frame mb-7">
+            <div class="iphone-screen bg-[#F5F1EB] text-[#221E1F]">
               <div class="dynamic-island"></div>
 
-              <div class="iphone-scroll bg-[#F4F1EA] text-[#3B3732]">
-                <div class="relative h-[475px] w-full flex flex-col items-center justify-between pt-14 pb-10 px-5 overflow-hidden" style="background: radial-gradient(circle at 50% 35%, #FAF8F3 0%, #EAE5DC 100%);">
-                  <div class="text-center z-10 mt-2">
-                    <p class="font-serif text-[20px] tracking-[0.04em] text-[#3B3732] leading-snug">
-                      Minjun &amp; Yuna
-                    </p>
-                    <p class="font-serif italic text-[13px] text-[#6B645B] mt-0.5">
-                      are getting married
-                    </p>
-                  </div>
+              <!-- 커버 화면: 코튼지 봉투 & 조개 씰링 -->
+              <div class="relative h-[475px] sm:h-[500px] -mt-6 flex flex-col justify-between p-6 overflow-hidden bg-[#F4EFE8]">
+                <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#A89B96 0.6px, transparent 0.6px); background-size: 10px 10px;"></div>
 
-                  <div class="relative w-full flex-grow flex items-center justify-center my-2">
-                    <svg viewBox="0 0 260 220" class="w-full h-full drop-shadow-[0_6px_12px_rgba(59,55,50,0.12)]">
-                      <polygon points="0,35 130,130 260,35 260,220 0,220" fill="#EFECE4" />
-                      <polyline points="0,35 130,130 260,35" fill="none" stroke="#D5CFC3" stroke-width="1.5" stroke-dasharray="3 1" />
-                      <polyline points="15,215 108,142" fill="none" stroke="#DDD7CB" stroke-width="1.2" />
-                      <polyline points="245,215 152,142" fill="none" stroke="#DDD7CB" stroke-width="1.2" />
-                      <g transform="translate(130, 128)">
-                        <ellipse cx="0" cy="4" rx="22" ry="18" fill="rgba(59,55,50,0.14)" />
-                        <path d="M-20,2 C-22,-14 -8,-22 0,-22 C8,-22 22,-14 20,2 C18,12 8,16 0,16 C-8,16 -18,12 -20,2 Z" fill="#FBF9F4" stroke="#DCD5C7" stroke-width="0.8"/>
-                        <path d="M0,15 L-14,-8 M0,15 L-8,-15 M0,15 L0,-18 M0,15 L8,-15 M0,15 L14,-8" stroke="#E2DCD0" stroke-width="1" />
-                        <ellipse cx="0" cy="15" rx="7" ry="3.5" fill="#F2EDE2" stroke="#D5CEC0" stroke-width="0.7" />
-                      </g>
-                    </svg>
-                  </div>
-
-                  <p class="text-[9px] tracking-[0.24em] text-[#7D756B] uppercase z-10">
-                    NOVEMBER 07, 2026 · JEJU
+                <div class="relative z-10 pt-10 text-center space-y-1">
+                  <h3 class="font-serif text-[22px] tracking-[0.02em] text-[#221E1F]">
+                    Autumn Wedding 1st Note
+                  </h3>
+                  <p class="font-serif italic text-sm text-[#6B5E60]">
+                    save the date
                   </p>
                 </div>
 
-                <div class="bg-[#FAF8F4] px-6 py-8 text-center space-y-5 border-t border-[#E4DEC9]">
-                  <p class="font-serif italic text-xs tracking-[0.2em] text-roseDeep">OUR STORY</p>
-                  <p class="text-[11px] leading-[1.9] text-[#544E46] font-light">
-                    잔잔한 파도와 고운 종이 결처럼<br/>
-                    오래도록 변치 않을 계절을 약속합니다.<br/>
-                    소중한 분들을 모시고 따뜻한 식사와 함께<br/>
-                    첫 인사를 나누고 싶습니다.
-                  </p>
-                  <div class="pt-3 border-t border-[#E4DEC9] text-[10px] tracking-widest text-[#7D756B]">
-                    2026년 11월 7일 토요일 오후 4시<br/>
-                    제주 온실 하우스 웨딩
-                  </div>
+                <!-- 봉투 플랩 & 스캘럽 조개 씰링 SVG -->
+                <div class="relative z-10 my-auto flex flex-col items-center justify-center">
+                  <svg viewBox="0 0 260 190" class="w-full max-w-[230px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 15 L130 112 L255 15" stroke="#D5C8BF" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 1.5"/>
+                    <path d="M5 15 L130 112 L255 15 L255 0 L5 0 Z" fill="#EAE3DA" fill-opacity="0.5"/>
+                    <path d="M12 180 L108 102 M248 180 L152 102" stroke="#DFD5CC" stroke-width="1.2"/>
+
+                    <g transform="translate(130, 114)">
+                      <ellipse cx="0" cy="4" rx="22" ry="17" fill="#C7BBB2" fill-opacity="0.45"/>
+                      <path
+                        d="M-21 2 C-22 -11, -11 -20, 0 -20 C11 -20, 22 -11, 21 2 C19 10, 11 15, 0 15 C-11 15, -19 10, -21 2 Z"
+                        fill="#FCFBF9"
+                        stroke="#DCD2C8"
+                        stroke-width="1"
+                      />
+                      <path d="M0 14 L-15 -8 M0 14 L-8 -15 M0 14 L0 -17 M0 14 L8 -15 M0 14 L15 -8" stroke="#E2D9D0" stroke-width="1.1" stroke-linecap="round"/>
+                      <path d="M-7 13 C-4 17, 4 17, 7 13" fill="#F2ECE4" stroke="#DCD2C8" stroke-width="0.9"/>
+                    </g>
+                  </svg>
                 </div>
+
+                <div class="relative z-10 pb-3 text-center space-y-1">
+                  <p class="font-serif text-xs tracking-[0.24em] text-[#221E1F] uppercase">
+                    MINJUN &amp; SEOAH
+                  </p>
+                  <p class="text-[9.5px] tracking-[0.18em] text-[#6B5E60]">
+                    2026 . 11 . 07 — BUSAN &amp; SEOUL
+                  </p>
+                </div>
+              </div>
+
+              <!-- 스크롤 내지 화면 -->
+              <div class="bg-[#FAF8F6] text-[#221E1F] px-5 py-8 text-center space-y-5 border-t border-[#E6DCD9]">
+                <p class="font-serif italic text-xs tracking-[0.22em] text-[#6B5E60]">OUR STORY</p>
+                <p class="font-serifKr text-xs leading-loose text-[#221E1F]">
+                  파도가 빚어낸 단단한 조개껍데기처럼<br />
+                  오랜 시간 서로의 곁을 지켜온 저희가<br />
+                  이제 하나의 이름으로 첫발을 내딛습니다.
+                </p>
+                <div class="border-t border-b border-[#D5C4C1] py-3.5 text-[11px] space-y-1 text-[#6B5E60]">
+                  <p class="text-[#221E1F] font-medium">2026년 11월 7일 토요일 낮 12시 30분</p>
+                  <p>더 베일 하우스 채플</p>
+                </div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#EFE4E2] text-[#221E1F] text-[10px] tracking-wider">
+                  예식 안내 · 포토 아카이브 · 방명록
+                </span>
               </div>
             </div>
           </div>
 
+          <!-- 하단 캡션 & 액션 버튼 -->
           <div class="text-center w-full space-y-3">
             <div>
-              <span class="font-serif text-xs tracking-[0.22em] text-roseDeep uppercase">02 / COASTAL PAPER</span>
+              <span class="font-serif text-xs tracking-[0.22em] text-dustyTaupe uppercase">02 / COASTAL PAPER</span>
               <h2 class="font-serif text-xl text-editorialBlack mt-0.5">코스탈 페이퍼</h2>
             </div>
             <div class="pt-1 flex items-center justify-center gap-2.5">
               <button
                 onclick="openProductModal('inv-02')"
-                class="px-4 py-2 rounded-full border border-roseLine bg-blushBg text-editorialBlack text-[11px] tracking-wider hover:border-roseDeep hover:text-roseDeep transition-colors"
+                class="px-4 py-2 rounded-full border border-roseLine bg-blushBg text-editorialBlack text-[11px] tracking-wider hover:border-editorialBlack transition-colors"
               >
                 크게 보기
               </button>
               <button
                 onclick="inquireDesign('02 / COASTAL PAPER')"
-                class="px-4 py-2 rounded-full bg-roseDeep text-blushBg text-[11px] tracking-wider hover:bg-editorialBlack transition-colors"
+                class="px-4 py-2 rounded-full bg-editorialBlack text-blushBg text-[11px] tracking-wider hover:bg-editorialCharcoal transition-colors"
               >
                 이 디자인 문의하기 ↗
               </button>
@@ -482,76 +456,75 @@
         </div>
 
         <!-- TEMPLATE 03: BLUSH NOIR -->
-        <div class="flex flex-col items-center space-y-6">
-          <div class="iphone-frame">
-            <div class="iphone-btn-left-1"></div>
-            <div class="iphone-btn-left-2"></div>
-            <div class="iphone-btn-left-3"></div>
-            <div class="iphone-btn-right"></div>
-
-            <div class="iphone-screen">
+        <div class="flex flex-col items-center bg-blushLight/75 border border-roseLine rounded-2xl p-6 sm:p-8">
+          <div class="iphone-frame mb-7">
+            <div class="iphone-screen bg-[#EFE4E2] text-[#221E1F]">
               <div class="dynamic-island"></div>
 
-              <div class="iphone-scroll bg-[#F6ECEA] text-editorialBlack">
-                <div class="min-h-[475px] p-5 pt-14 flex flex-col justify-between items-center text-center">
-                  <div class="w-full flex items-center justify-between text-[8px] tracking-[0.22em] text-editorialBlack uppercase border-b border-roseLine pb-2">
-                    <span>VOL. 03</span>
-                    <span>EVE EDITION</span>
-                    <span>2026</span>
-                  </div>
-
-                  <div class="my-4 space-y-2.5 w-full">
-                    <p class="font-serif italic text-[17px] tracking-wide text-editorialBlack">
-                      Let’s Celebrate <span class="not-italic font-normal">TOGETHER</span>
-                    </p>
-                    <div class="w-36 h-44 mx-auto overflow-hidden border border-editorialBlack bg-blushCard">
-                      <img
-                        src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=85"
-                        alt="BLUSH NOIR 웨딩 아트워크"
-                        onerror="this.src='https://placehold.co/400x500/E5D7D5/221E1F?text=BLUSH+NOIR'"
-                        class="w-full h-full object-cover grayscale contrast-115"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="w-full pt-2 border-t border-roseLine space-y-1">
-                    <p class="font-serif text-sm tracking-[0.16em] uppercase">DOHYUN &amp; HAEUN</p>
-                    <p class="text-[9px] text-dustyTaupe tracking-widest">2026. 12. 12 SAT 2:30 PM</p>
-                  </div>
+              <!-- 커버 화면: 더스티 블러시 매거진 에디토리얼 (레퍼런스 무드 오마주) -->
+              <div class="relative h-[475px] sm:h-[500px] -mt-6 flex flex-col justify-between p-5 bg-[#EFE4E2]">
+                <div class="pt-9 text-center space-y-1">
+                  <p class="text-[8.5px] tracking-[0.3em] text-[#6B5E60] uppercase">THE WEDDING ISSUE</p>
+                  <h3 class="font-serif text-[26px] leading-tight text-[#221E1F]">
+                    <span class="italic font-normal">Let’s</span> CELEBRATE
+                  </h3>
                 </div>
 
-                <div class="bg-[#FAF5F4] px-6 py-8 text-center space-y-4 border-t border-roseLine">
-                  <p class="font-serif italic text-xs tracking-[0.2em] text-roseDeep">SAVE THE DATE</p>
-                  <p class="text-[11px] leading-[1.9] text-dustyTaupe font-light">
-                    겨울의 문턱에서 가장 따뜻한 약속을 나눕니다.<br/>
-                    함께 자리해 주시는 모든 분들의 발걸음을<br/>
-                    감사한 마음으로 기다리겠습니다.
+                <!-- 중앙 액자형 흑백 포트레이트 프레임 -->
+                <div class="my-auto mx-auto w-[178px] h-[232px] border border-[#221E1F]/25 p-1.5 bg-[#F6EEEC]">
+                  <img
+                    src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85"
+                    alt="BLUSH NOIR 모바일 청첩장 커버"
+                    onerror="this.src='https://placehold.co/400x520/E8DAD8/221E1F?text=BLUSH+NOIR'"
+                    class="w-full h-full object-cover grayscale contrast-115"
+                  />
+                </div>
+
+                <div class="pb-2 text-center space-y-1.5">
+                  <p class="font-serif text-xs tracking-[0.22em] text-[#221E1F] uppercase">
+                    HARIN &amp; DOYUN
                   </p>
-                  <div class="pt-2">
-                    <span class="inline-block px-4 py-1.5 bg-roseDeep text-blushBg text-[9px] tracking-[0.2em] uppercase rounded-full">
-                      RSVP &amp; LOCATION
-                    </span>
+                  <div class="inline-block px-3.5 py-1 border border-[#221E1F]/40 bg-[#F6EEEC] text-[9px] tracking-[0.2em] text-[#221E1F]">
+                    2026. 12. 12 SAT 1:00 PM
                   </div>
                 </div>
+              </div>
+
+              <!-- 스크롤 내지 화면 -->
+              <div class="bg-[#F6EEEC] text-[#221E1F] px-5 py-8 text-center space-y-5 border-t border-[#D5C4C1]">
+                <p class="font-serif italic text-xs tracking-[0.22em] text-[#6B5E60]">SAVE THE DATE</p>
+                <p class="font-serifKr text-xs leading-loose text-[#221E1F]">
+                  겨울의 고요한 공기 속에서<br />
+                  서로의 가장 따뜻한 온기가 되어줄<br />
+                  저희 두 사람의 약속의 자리에 모십니다.
+                </p>
+                <div class="border-t border-b border-[#D5C4C1] py-3.5 text-[11px] space-y-1 text-[#6B5E60]">
+                  <p class="text-[#221E1F] font-medium">2026년 12월 12일 토요일 오후 1시</p>
+                  <p>메종 드 아카이브 홀</p>
+                </div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-[#221E1F] text-[#EFE4E2] text-[10px] tracking-wider">
+                  초대장 열기 · 갤러리 · 오시는 길
+                </span>
               </div>
             </div>
           </div>
 
+          <!-- 하단 캡션 & 액션 버튼 -->
           <div class="text-center w-full space-y-3">
             <div>
-              <span class="font-serif text-xs tracking-[0.22em] text-roseDeep uppercase">03 / BLUSH NOIR</span>
+              <span class="font-serif text-xs tracking-[0.22em] text-dustyTaupe uppercase">03 / BLUSH NOIR</span>
               <h2 class="font-serif text-xl text-editorialBlack mt-0.5">블러시 누아르</h2>
             </div>
             <div class="pt-1 flex items-center justify-center gap-2.5">
               <button
                 onclick="openProductModal('inv-03')"
-                class="px-4 py-2 rounded-full border border-roseLine bg-blushBg text-editorialBlack text-[11px] tracking-wider hover:border-roseDeep hover:text-roseDeep transition-colors"
+                class="px-4 py-2 rounded-full border border-roseLine bg-blushBg text-editorialBlack text-[11px] tracking-wider hover:border-editorialBlack transition-colors"
               >
                 크게 보기
               </button>
               <button
                 onclick="inquireDesign('03 / BLUSH NOIR')"
-                class="px-4 py-2 rounded-full bg-roseDeep text-blushBg text-[11px] tracking-wider hover:bg-editorialBlack transition-colors"
+                class="px-4 py-2 rounded-full bg-editorialBlack text-blushBg text-[11px] tracking-wider hover:bg-editorialCharcoal transition-colors"
               >
                 이 디자인 문의하기 ↗
               </button>
@@ -565,15 +538,17 @@
     <!-- ==================== 3. ABOUT SECTION (미니멀 에디토리얼 흑백 화보 아카이브) ==================== -->
     <section id="view-about" class="view-section hidden max-w-5xl mx-auto w-full py-6 sm:py-10">
       <div class="flex flex-col items-center">
+        <!-- 상단 아카이브 라벨 -->
         <div class="text-center mb-10 sm:mb-12 space-y-1.5">
-          <p class="font-serif italic text-sm sm:text-base tracking-[0.24em] text-roseDeep uppercase">
+          <p class="font-serif italic text-sm sm:text-base tracking-[0.24em] text-dustyTaupe uppercase">
             EVE EDITION — ARCHIVE 2026
           </p>
           <h1 class="font-serif text-2xl sm:text-3xl font-normal tracking-[0.14em] text-editorialBlack uppercase">
-            EDITORIAL PLATES
+            VISUAL DIRECTION
           </h1>
         </div>
 
+        <!-- 3단 미니멀 에디토리얼 흑백 화보 프레임 (장황한 소개글 제외) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 w-full">
           <figure class="space-y-2.5">
             <div class="aspect-[4/5] bg-blushLight border border-roseLine overflow-hidden">
@@ -581,11 +556,11 @@
                 src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
                 alt="ARCHIVE 01 — MOTION"
                 onerror="this.src='https://placehold.co/600x750/E8DAD8/221E1F?text=01+MOTION'"
-                class="w-full h-full object-cover object-[50%_68%] scale-110 grayscale brightness-110 contrast-105 hover:scale-115 transition-transform duration-700"
+                class="w-full h-full object-cover object-[50%_68%] grayscale brightness-110 contrast-115 hover:scale-105 transition-transform duration-700"
               />
             </div>
             <figcaption class="flex items-center justify-between text-[11px] tracking-[0.18em] text-dustyTaupe font-serif uppercase">
-              <span class="text-roseDeep">PLATE 01</span>
+              <span>PLATE 01</span>
               <span>SILHOUETTE &amp; MOTION</span>
             </figcaption>
           </figure>
@@ -600,7 +575,7 @@
               />
             </div>
             <figcaption class="flex items-center justify-between text-[11px] tracking-[0.18em] text-dustyTaupe font-serif uppercase">
-              <span class="text-roseDeep">PLATE 02</span>
+              <span>PLATE 02</span>
               <span>EDITORIAL FRAMING</span>
             </figcaption>
           </figure>
@@ -615,7 +590,7 @@
               />
             </div>
             <figcaption class="flex items-center justify-between text-[11px] tracking-[0.18em] text-dustyTaupe font-serif uppercase">
-              <span class="text-roseDeep">PLATE 03</span>
+              <span>PLATE 03</span>
               <span>TIMELESS ARCHIVE</span>
             </figcaption>
           </figure>
@@ -625,9 +600,10 @@
 
     <!-- ==================== 4. FAQ & 1:1 Q&A SECTION ==================== -->
     <section id="view-faq" class="view-section hidden max-w-4xl mx-auto w-full py-6 sm:py-10">
+      <!-- 상단: 자주 묻는 질문 (FAQ) -->
       <div class="mb-14 sm:mb-16">
         <div class="text-center mb-9 space-y-2">
-          <span class="font-serif italic text-sm tracking-[0.22em] text-roseDeep uppercase">Support &amp; Guide</span>
+          <span class="font-serif italic text-sm tracking-[0.22em] text-dustyTaupe uppercase">Support &amp; Guide</span>
           <h1 class="font-serif text-2xl sm:text-3xl font-normal text-editorialBlack">자주 묻는 질문 (FAQ)</h1>
         </div>
 
@@ -636,9 +612,10 @@
         </div>
       </div>
 
-      <div id="qna-form-section" class="bg-blushLight/75 border border-roseLine rounded-2xl p-6 sm:p-10 shadow-[0_14px_38px_rgba(184,125,119,0.08)]">
+      <!-- 하단: 1:1 Q&A 연락처 남기기 창 -->
+      <div id="qna-form-section" class="bg-blushLight/80 border border-roseLine rounded-2xl p-6 sm:p-10 shadow-[0_14px_38px_rgba(34,30,31,0.06)]">
         <div class="mb-7 space-y-1.5">
-          <span class="font-serif italic text-sm tracking-[0.2em] text-roseDeep uppercase">1:1 Direct Q&amp;A</span>
+          <span class="font-serif italic text-sm tracking-[0.2em] text-dustyTaupe uppercase">1:1 Direct Q&amp;A</span>
           <h2 class="text-xl sm:text-2xl font-normal text-editorialBlack">Q&amp;A 문의 및 제작 상담 남기기</h2>
           <p class="text-xs sm:text-sm text-dustyTaupe font-light">
             궁금하신 템플릿이나 예식 일정을 연락처와 함께 남겨주시면 확인 후 순차적으로 답변드립니다.
@@ -649,27 +626,27 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="qna-name" class="block text-xs font-medium text-editorialBlack mb-1.5">
-                성함 <span class="text-roseDeep">*</span>
+                성함 <span class="text-dustyTaupe">*</span>
               </label>
               <input
                 type="text"
                 id="qna-name"
                 required
                 placeholder="김이브"
-                class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack placeholder:text-dustyMuted/60 focus:outline-none focus:border-roseDeep transition-colors"
+                class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack placeholder:text-dustyMuted/60 focus:outline-none focus:border-editorialBlack transition-colors"
               />
             </div>
 
             <div>
               <label for="qna-contact" class="block text-xs font-medium text-editorialBlack mb-1.5">
-                답변 받으실 연락처 (휴대폰 / 카카오톡 ID / 이메일) <span class="text-roseDeep">*</span>
+                답변 받으실 연락처 (휴대폰 / 카카오톡 ID / 이메일) <span class="text-dustyTaupe">*</span>
               </label>
               <input
                 type="text"
                 id="qna-contact"
                 required
                 placeholder="010-0000-0000 또는 카카오톡 ID"
-                class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack placeholder:text-dustyMuted/60 focus:outline-none focus:border-roseDeep transition-colors"
+                class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack placeholder:text-dustyMuted/60 focus:outline-none focus:border-editorialBlack transition-colors"
               />
             </div>
           </div>
@@ -680,7 +657,7 @@
             </label>
             <select
               id="qna-template"
-              class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack focus:outline-none focus:border-roseDeep transition-colors"
+              class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack focus:outline-none focus:border-editorialBlack transition-colors"
             >
               <option value="01 / THE RUNAWAY">01 / THE RUNAWAY (더 런어웨이)</option>
               <option value="02 / COASTAL PAPER">02 / COASTAL PAPER (코스탈 페이퍼)</option>
@@ -691,14 +668,14 @@
 
           <div>
             <label for="qna-message" class="block text-xs font-medium text-editorialBlack mb-1.5">
-              문의 내용 <span class="text-roseDeep">*</span>
+              문의 내용 <span class="text-dustyTaupe">*</span>
             </label>
             <textarea
               id="qna-message"
               rows="4"
               required
               placeholder="예식 예정일 및 궁금하신 내용을 자유롭게 남겨주세요."
-              class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack placeholder:text-dustyMuted/60 focus:outline-none focus:border-roseDeep transition-colors resize-none"
+              class="w-full px-4 py-3 bg-blushBg border border-roseLine rounded-xl text-sm text-editorialBlack placeholder:text-dustyMuted/60 focus:outline-none focus:border-editorialBlack transition-colors resize-none"
             ></textarea>
           </div>
 
@@ -708,22 +685,23 @@
             </p>
             <button
               type="submit"
-              class="px-7 py-3 bg-roseDeep text-blushBg text-xs sm:text-sm font-medium tracking-wider rounded-full hover:bg-editorialBlack transition-colors shrink-0"
+              class="px-7 py-3 bg-editorialBlack text-blushBg text-xs sm:text-sm font-medium tracking-wider rounded-full hover:bg-editorialCharcoal transition-colors shrink-0"
             >
               문의 남기기
             </button>
           </div>
         </form>
 
-        <div id="qna-success-box" class="hidden mt-4 p-6 bg-blushBg border border-roseAccent rounded-2xl space-y-2.5">
-          <div class="flex items-center gap-2 text-roseDeep font-medium text-sm">
+        <!-- 제출 완료 메시지 -->
+        <div id="qna-success-box" class="hidden mt-4 p-6 bg-blushBg border border-editorialBlack/30 rounded-2xl space-y-2.5">
+          <div class="flex items-center gap-2 text-editorialBlack font-medium text-sm">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
             <span>문의가 정상적으로 접수되었습니다.</span>
           </div>
           <p class="text-xs sm:text-sm text-dustyTaupe font-light leading-relaxed">
             남겨주신 연락처(<span id="submitted-contact" class="text-editorialBlack font-medium"></span>)로 확인 후 빠르게 답변드리겠습니다.
           </p>
-          <button onclick="resetQnaForm()" class="text-xs text-roseDeep underline underline-offset-4 hover:text-editorialBlack pt-1">
+          <button onclick="resetQnaForm()" class="text-xs text-editorialBlack underline underline-offset-4 hover:text-dustyTaupe pt-1">
             새 문의 작성하기
           </button>
         </div>
@@ -736,15 +714,15 @@
   <footer class="w-full py-6 px-4 sm:px-12 pb-14 sm:pb-8 border-t border-roseLine bg-blushBg/95">
     <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-[11px] sm:text-xs text-dustyTaupe tracking-wide">
       <div class="flex items-center gap-3 sm:gap-4">
-        <button onclick="openLegalModal('terms')" class="hover:text-roseDeep transition-colors">
+        <button onclick="openLegalModal('terms')" class="hover:text-editorialBlack transition-colors">
           이용약관
         </button>
         <span class="text-roseLine">|</span>
-        <button onclick="openLegalModal('privacy')" class="hover:text-roseDeep font-medium text-editorialBlack transition-colors">
+        <button onclick="openLegalModal('privacy')" class="hover:text-editorialBlack font-medium text-editorialBlack transition-colors">
           개인정보처리방침
         </button>
         <span class="text-roseLine">|</span>
-        <button onclick="openLegalModal('cs')" class="hover:text-roseDeep transition-colors">
+        <button onclick="openLegalModal('cs')" class="hover:text-editorialBlack transition-colors">
           고객센터
         </button>
       </div>
@@ -753,12 +731,13 @@
 
       <div class="flex items-center gap-3">
         <span class="font-serif tracking-[0.14em] text-editorialBlack">© 2026 EVE EDITION</span>
+        <!-- 인스타그램 로고 SVG -->
         <a
           href="https://instagram.com"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="EVE EDITION 공식 인스타그램"
-          class="text-editorialBlack hover:text-roseDeep transition-colors p-1"
+          class="text-editorialBlack hover:text-dustyTaupe transition-colors p-1"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -895,11 +874,9 @@
       document.querySelectorAll('.corner-nav').forEach(btn => {
         const span = btn.querySelector('span');
         if (btn.dataset.corner === viewId) {
-          span.classList.add('underline', 'underline-offset-[6px]', 'decoration-roseDeep', 'text-roseDeep');
-          span.classList.remove('text-editorialBlack');
+          span.classList.add('underline', 'underline-offset-[6px]');
         } else {
-          span.classList.remove('underline', 'underline-offset-[6px]', 'decoration-roseDeep', 'text-roseDeep');
-          span.classList.add('text-editorialBlack');
+          span.classList.remove('underline', 'underline-offset-[6px]');
         }
       });
 
@@ -929,7 +906,7 @@
 
           <div class="md:col-span-7 space-y-5">
             <div>
-              <span class="font-serif text-xs tracking-[0.22em] text-roseDeep uppercase">${item.code}</span>
+              <span class="font-serif text-xs tracking-[0.22em] text-dustyTaupe uppercase">${item.code}</span>
               <h2 class="font-serif text-2xl sm:text-3xl text-editorialBlack mt-1">${item.name}</h2>
               <p class="text-xs sm:text-sm text-dustyTaupe mt-1">${item.subtitle}</p>
             </div>
@@ -953,7 +930,7 @@
             <div class="pt-2 space-y-2">
               <button
                 onclick="inquireDesign('${item.code}')"
-                class="w-full py-3.5 px-6 bg-roseDeep text-blushBg text-xs sm:text-sm font-medium tracking-wider rounded-full hover:bg-editorialBlack transition-colors flex items-center justify-center gap-2"
+                class="w-full py-3.5 px-6 bg-editorialBlack text-blushBg text-xs sm:text-sm font-medium tracking-wider rounded-full hover:bg-editorialCharcoal transition-colors flex items-center justify-center gap-2"
               >
                 <span>이 디자인 문의하기 (Q&amp;A 연결)</span>
                 <span>↗</span>
@@ -1013,10 +990,10 @@
             onclick="toggleFaq(${index})"
             class="w-full flex items-center justify-between text-left gap-4 focus:outline-none group"
           >
-            <span class="text-xs sm:text-sm font-medium text-editorialBlack group-hover:text-roseDeep transition-colors">
-              <span class="font-serif text-roseDeep mr-2">Q.</span>${item.q}
+            <span class="text-xs sm:text-sm font-medium text-editorialBlack group-hover:text-dustyTaupe transition-colors">
+              <span class="font-serif text-dustyTaupe mr-2">Q.</span>${item.q}
             </span>
-            <span class="faq-icon text-roseDeep transition-transform duration-300 shrink-0">
+            <span class="faq-icon text-editorialBlack transition-transform duration-300 shrink-0">
               <i data-lucide="plus" class="w-4 h-4"></i>
             </span>
           </button>
